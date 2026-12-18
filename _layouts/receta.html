@@ -1,0 +1,77 @@
+---
+layout: default
+---
+{% assign origen = site.origenes | where: "id", page.origen | first %}
+<h1>{{ page.title }}</h1>
+{% if page.resumen %}<p>{{ page.resumen }}</p>{% endif %}
+{% if page.imagen %}<span class="image main"><img src="{{ page.imagen | relative_url }}" alt="{{ page.title }}" /></span>{% endif %}
+
+<div class="table-wrapper">
+	<table>
+		<tbody>
+			{% if page.categorias %}<tr><td><b>Categoría</b></td><td>{% for c in page.categorias %}<a href="{{ '/' | relative_url }}?categoria={{ c | uri_escape }}">{{ c }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}</td></tr>{% endif %}
+			{% if origen %}<tr><td><b>Origen</b></td><td>{{ origen.nombre }}{% if page.fuente %}: {% if page.fuente_url %}<a href="{{ page.fuente_url }}">{{ page.fuente }}</a>{% else %}{{ page.fuente }}{% endif %}{% endif %}</td></tr>{% endif %}
+			{% if page.raciones %}<tr><td><b>Raciones</b></td><td>{{ page.raciones }}</td></tr>{% endif %}
+			{% if page.tiempo %}<tr><td><b>Tiempo</b></td><td>{{ page.tiempo }}</td></tr>{% endif %}
+			{% if page.dificultad %}<tr><td><b>Dificultad</b></td><td>{{ page.dificultad }}</td></tr>{% endif %}
+		</tbody>
+	</table>
+</div>
+
+{% if page.ingredientes %}
+<h2>Ingredientes</h2>
+<ul>
+	{% for i in page.ingredientes %}<li>{{ i }}</li>
+	{% endfor %}
+</ul>
+{% endif %}
+
+<h2>Pasos</h2>
+{% if page.pasos %}
+<ol>
+	{% for paso in page.pasos %}<li>{{ paso | markdownify | remove: "<p>" | remove: "</p>" }}</li>
+	{% endfor %}
+</ol>
+{% endif %}
+{{ content }}
+
+{% if page.fotos and page.fotos.size > 0 %}
+<h2>Fotos</h2>
+<div class="box alt">
+	<div class="row gtr-50 gtr-uniform">
+		{% for f in page.fotos %}<div class="col-4"><span class="image fit"><a href="{{ f | relative_url }}"><img src="{{ f | relative_url }}" alt="{{ page.title }}" /></a></span></div>
+		{% endfor %}
+	</div>
+</div>
+{% endif %}
+
+{% assign yt = page.youtube %}{% assign ig = page.instagram %}{% assign otro = nil %}
+{% if page.video %}
+	{% if page.video contains "youtube.com/watch" %}{% assign yt = page.video | split: "v=" | last | split: "&" | first %}
+	{% elsif page.video contains "youtu.be/" %}{% assign yt = page.video | split: "youtu.be/" | last | split: "?" | first %}
+	{% elsif page.video contains "youtube.com/shorts/" %}{% assign yt = page.video | split: "shorts/" | last | split: "?" | first %}
+	{% elsif page.video contains "instagram.com/" %}{% assign ig = page.video %}
+	{% else %}{% assign otro = page.video %}{% endif %}
+{% endif %}
+{% if yt or ig or otro %}
+<h2>Vídeo</h2>
+{% if yt %}<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{{ yt }}" title="{{ page.title }}" allowfullscreen loading="lazy"></iframe></div>{% endif %}
+{% if ig %}<blockquote class="instagram-media" data-instgrm-permalink="{{ ig }}" data-instgrm-version="14"><a href="{{ ig }}">Ver en Instagram</a></blockquote>
+<script async src="https://www.instagram.com/embed.js"></script>{% endif %}
+{% if otro %}<ul class="actions"><li><a href="{{ otro }}" class="button">Ver vídeo</a></li></ul>{% endif %}
+{% endif %}
+
+{% if page.notas %}
+<h2>Notas</h2>
+<blockquote>{{ page.notas | markdownify }}</blockquote>
+{% endif %}
+
+{% if page.referencias %}
+<h2>Referencias</h2>
+<ul>
+	{% for r in page.referencias %}<li>{% if r.url %}<a href="{{ r.url }}">{{ r.texto | default: r.url }}</a>{% else %}{{ r.texto }}{% endif %}</li>
+	{% endfor %}
+</ul>
+{% endif %}
+
+<ul class="actions"><li><a href="{{ '/' | relative_url }}" class="button">Volver a las recetas</a></li></ul>

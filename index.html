@@ -1,0 +1,74 @@
+---
+layout: default
+---
+<header>
+	<h1 class="titulo">{{ site.title }}</h1>
+	<p class="subtitulo">{{ site.subtitulo }}</p>
+</header>
+
+<!-- Buscador y categorías -->
+	<section id="filtros">
+		<form onsubmit="return false">
+			<div class="fields">
+				<div class="field">
+					<input type="text" id="buscar" placeholder="Buscar receta, ingrediente o quién te la pasó" autocomplete="off" />
+				</div>
+			</div>
+		</form>
+		<ul class="actions" id="categorias">
+			<li><a href="#" class="button small primary" data-categoria="">Todo</a></li>
+			{% for c in site.categorias %}<li><a href="#" class="button small" data-categoria="{{ c }}">{{ c }}</a></li>
+			{% endfor %}
+		</ul>
+		<p id="sin-resultados" hidden>No hay ninguna receta con ese filtro.</p>
+	</section>
+
+<!-- Recetas -->
+	<section class="tiles">
+		{% assign lista = site.recetas | sort: "fecha" | reverse %}
+		{% for r in lista %}{% assign ing = r.ingredientes | join: " " %}{% assign cats = r.categorias | join: "|" %}
+		<article class="style1" data-categoria="|{{ cats }}|" data-texto="{{ r.title }} {{ cats }} {{ r.fuente }} {{ r.resumen }} {{ ing }}">
+			<span class="image">
+				<img src="{{ r.imagen | default: '/images/sin-foto.svg' | relative_url }}" alt="" />
+			</span>
+			<a href="{{ r.url | relative_url }}">
+				<h2>{{ r.title }}</h2>
+				<div class="content">
+					<p>{{ r.resumen }}</p>
+				</div>
+			</a>
+		</article>
+		{% endfor %}
+	</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+	var caja = document.getElementById("buscar"),
+		botones = document.querySelectorAll("#categorias a"),
+		fichas = document.querySelectorAll(".tiles article"),
+		aviso = document.getElementById("sin-resultados"),
+		categoria = new URLSearchParams(location.search).get("categoria") || "";
+	function norm(s) { return (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+	function filtrar() {
+		var palabras = norm(caja.value).split(/\s+/).filter(Boolean), visibles = 0;
+		fichas.forEach(function (f) {
+			var t = norm(f.dataset.texto),
+				ok = (!categoria || f.dataset.categoria.indexOf("|" + categoria + "|") > -1) && palabras.every(function (p) { return t.indexOf(p) > -1; });
+			f.style.display = ok ? "" : "none";
+			if (ok) visibles++;
+		});
+		botones.forEach(function (b) { b.classList.toggle("primary", b.dataset.categoria === categoria); });
+		aviso.hidden = visibles > 0;
+	}
+	botones.forEach(function (b) {
+		b.addEventListener("click", function (e) {
+			e.preventDefault();
+			categoria = b.dataset.categoria;
+			history.replaceState(null, "", categoria ? "?categoria=" + encodeURIComponent(categoria) : location.pathname);
+			filtrar();
+		});
+	});
+	caja.addEventListener("input", filtrar);
+	filtrar();
+});
+</script>

@@ -1,0 +1,90 @@
+# Configuración de Pages CMS (https://pagescms.org): el formulario privado para añadir recetas.
+# Solo puede entrar quien tenga permiso de escritura en el repositorio de GitHub (tú).
+media:
+  input: images
+  output: /images
+
+content:
+  - name: recetas
+    label: Recetas
+    type: collection
+    path: _recetas
+    filename: "{primary}.md"
+    view:
+      fields: [title, categorias, origen, fecha]
+      primary: title
+      sort: [fecha, title]
+      default:
+        sort: fecha
+        order: desc
+    fields:
+      - name: title
+        label: Nombre de la receta
+        type: string
+        required: true
+      - name: resumen
+        label: Frase corta (sale al pasar el ratón por la foto)
+        type: string
+      - name: imagen
+        label: Foto principal del plato (mejor cuadrada)
+        type: image
+      - name: categorias
+        label: Categorías
+        type: select
+        options:
+          multiple: true
+          values: [Entrantes, Principales, Postres, Saludable]
+      - name: origen
+        label: Origen
+        type: select
+        options:
+          values:
+            - { value: mama, label: "De mamá" }
+            - { value: conocidos, label: "De amigos y conocidos" }
+            - { value: internet, label: "De internet" }
+            - { value: instagram, label: "De Instagram" }
+      - name: fuente
+        label: Quién te la pasó o de qué web/cuenta es
+        type: string
+      - name: fuente_url
+        label: Enlace a la receta original
+        type: string
+      - name: raciones
+        label: Raciones
+        type: number
+      - name: tiempo
+        label: Tiempo aproximado (por ejemplo, 45 min)
+        type: string
+      - name: dificultad
+        label: Dificultad
+        type: select
+        options:
+          values: [Fácil, Media, Difícil]
+      - name: ingredientes
+        label: Ingredientes (uno por línea)
+        type: string
+        list: true
+      - name: pasos
+        label: Pasos (uno por bloque, en orden)
+        type: text
+        list: true
+      - name: video
+        label: Vídeo (enlace de YouTube, Instagram o cualquier otro)
+        type: string
+      - name: fotos
+        label: Más fotos (del proceso, del resultado...)
+        type: image
+        list: true
+      - name: notas
+        label: Notas y trucos (lo que tú cambias respecto al original)
+        type: text
+      - name: referencias
+        label: Otras referencias
+        type: object
+        list: true
+        fields:
+          - { name: texto, label: Texto, type: string }
+          - { name: url, label: Enlace, type: string }
+      - name: fecha
+        label: Fecha en que la añades
+        type: date

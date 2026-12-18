@@ -1,0 +1,23 @@
+title: La Coficinita
+subtitulo: La oficina de las recetas de cocina
+descripcion: Las recetas que cocino, con sus pasos, vídeos y de dónde salieron.
+lang: es
+# Se publica en https://lacoficinita.github.io (repositorio lacoficinita.github.io), así que baseurl va vacío
+baseurl: ""
+markdown: kramdown
+collections:
+  recetas:
+    output: true
+    permalink: /recetas/:name/
+defaults:
+  - scope: { path: "", type: recetas }
+    values: { layout: receta }
+# Nombres de los orígenes que aparecen en el menú
+origenes:
+  - { id: mama, nombre: "De mamá" }
+  - { id: conocidos, nombre: "De amigos y conocidos" }
+  - { id: internet, nombre: "De internet" }
+  - { id: instagram, nombre: "De Instagram" }
+exclude: [.pages.yml, LICENSE-iconos-lucide.txt, PLANTILLA-receta.md, LICENSE-plantilla.txt, README.md, Gemfile, Gemfile.lock, assets/sass]
+# Categorías del filtro de la portada (en este orden). Una receta puede tener varias.
+categorias: [Entrantes, Principales, Postres, Saludable]

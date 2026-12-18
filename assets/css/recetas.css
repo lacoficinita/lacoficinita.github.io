@@ -1,0 +1,37 @@
+/* Añadidos a la plantilla Phantom para el recetario. */
+
+/* Fondo con ingredientes (iconos de Lucide, licencia ISC) */
+body { background: #ffffff url("../../images/fondo-ingredientes.svg") repeat; background-size: 440px; }
+#footer { background-color: rgba(246, 246, 246, 0.92); }
+
+/* Mosaicos: la foto se ve limpia; al pasar el ratón aparece el nombre sobre el rojo claro de la plantilla */
+.tiles article > .image { aspect-ratio: 1 / 1; }
+.tiles article > .image img { height: 100%; object-fit: cover; }
+.tiles article > .image:before { background-color: #f2849e !important; opacity: 0 !important; }
+.tiles article > .image:after { opacity: 0 !important; }
+.tiles article > a h2, .tiles article > a .content { opacity: 0; transition: opacity 0.4s ease; }
+body:not(.is-touch) .tiles article:hover > .image { transform: none; }
+body:not(.is-touch) .tiles article:hover > .image:before { opacity: 0.88 !important; }
+body:not(.is-touch) .tiles article:hover > a h2,
+body:not(.is-touch) .tiles article:hover > a .content { opacity: 1; }
+/* En móvil no hay ratón: el nombre va en una franja abajo */
+body.is-touch .tiles article > a { justify-content: flex-end; }
+body.is-touch .tiles article > a h2 { opacity: 1; background: rgba(242, 132, 158, 0.88); padding: 0.5em; width: 100%; border-radius: 4px; }
+body.is-touch .tiles article > a .content { display: none; }
+
+/* Vídeos de YouTube adaptables */
+.video { position: relative; padding-bottom: 56.25%; height: 0; margin-bottom: 2em; }
+.video iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+
+/* Margen: un marco de color alrededor de toda la página, con los ingredientes por dentro */
+body:after { content: ""; position: fixed; top: 0; right: 0; bottom: 0; left: 0; border: 14px solid #f2849e; pointer-events: none; z-index: 10001; }
+#wrapper { padding: 14px; }
+#header nav { right: calc(2em + 14px); top: calc(2em + 14px); }
+@media screen and (max-width: 736px) { body:after { border-width: 8px; } #wrapper { padding: 8px; } }
+
+/* Subtítulo de la portada */
+#main header .titulo { text-transform: uppercase; font-weight: 700; letter-spacing: 0.12em; line-height: 1.2; }
+#main header .subtitulo { font-size: 1.35em; font-weight: 700; letter-spacing: 0.04em; color: #e0607f; margin-top: -1em; }
+
+/* Galería de fotos de la receta */
+.image.fit, .image.fit img { display: block; width: 100%; border-radius: 4px; }
