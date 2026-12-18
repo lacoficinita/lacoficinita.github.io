@@ -10,9 +10,9 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
 		<link rel="icon" href="{{ '/images/favicon.svg' | relative_url }}" type="image/svg+xml" />
-		<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}" />
+		<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
 		<noscript><link rel="stylesheet" href="{{ '/assets/css/noscript.css' | relative_url }}" /></noscript>
-		<link rel="stylesheet" href="{{ '/assets/css/recetas.css' | relative_url }}" />
+		<link rel="stylesheet" href="{{ '/assets/css/recetas.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
 	</head>
 	<body class="is-preload">
 		<!-- Wrapper -->

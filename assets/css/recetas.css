@@ -23,18 +23,17 @@ body.is-touch .tiles article > a .content { display: none; }
 .video { position: relative; padding-bottom: 56.25%; height: 0; margin-bottom: 2em; }
 .video iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
 
-/* Margen: un marco de color alrededor de toda la página, con los ingredientes por dentro */
-body:after { content: ""; position: fixed; top: 0; right: 0; bottom: 0; left: 0; border: 28px solid #f2849e; pointer-events: none; z-index: 10001; }
-#wrapper { padding: 28px; }
-@media screen and (max-width: 736px) { body:after { border-width: 14px; } #wrapper { padding: 14px; } }
+/* Contenido más ancho: menos hueco a los lados */
+#wrapper > * > .inner { max-width: none; padding: 0 4em 0 7em; }
+@media screen and (max-width: 736px) { #wrapper > * > .inner { padding: 0 1.25em; } }
 
 /* Menú a la izquierda */
-#header nav { right: auto; left: calc(2em + 28px); top: calc(2em + 28px); }
+#header nav { right: auto; left: 2em; top: 2em; }
 #menu { right: auto; left: 0; transform: translateX(-22em); }
 #menu > .close { left: auto; right: -6em; }
 body.is-menu-visible #menu { transform: translateX(0); }
 @media screen and (max-width: 736px) {
-	#header nav { left: calc(0.5em + 14px); top: calc(0.5em + 14px); }
+	#header nav { left: 0.5em; top: 0.5em; }
 	#menu { transform: translateX(-16.5em); }
 	#menu > .close { left: auto; right: -4.25em; }
 }
