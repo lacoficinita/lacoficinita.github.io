@@ -2,6 +2,7 @@
 layout: default
 ---
 {% assign origen = site.origenes | where: "id", page.origen | first %}
+<div class="hoja">
 <h1>{{ page.title }}</h1>
 {% if page.resumen %}<p>{{ page.resumen }}</p>{% endif %}
 {% if page.imagen %}<span class="image main"><img src="{{ page.imagen | relative_url }}" alt="{{ page.title }}" /></span>{% endif %}
@@ -64,7 +65,7 @@ layout: default
 
 {% if page.notas %}
 <h2>Notas</h2>
-<blockquote>{{ page.notas | markdownify }}</blockquote>
+<div class="notas">{{ page.notas | markdownify }}</div>
 {% endif %}
 
 {% if page.referencias %}
@@ -76,3 +77,4 @@ layout: default
 {% endif %}
 
 <ul class="actions"><li><a href="{{ '/' | relative_url }}" class="button">Volver a las recetas</a></li></ul>
+</div>

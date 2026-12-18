@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: pagina
 title: Quiénes somos
 permalink: /quienes-somos/
 ---

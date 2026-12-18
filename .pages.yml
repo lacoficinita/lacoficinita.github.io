@@ -89,6 +89,6 @@ content:
     path: quienes-somos.md
     fields:
       - { name: title, label: Título, type: string }
-      - { name: layout, type: string, hidden: true, default: default }
+      - { name: layout, type: string, hidden: true, default: pagina }
       - { name: permalink, type: string, hidden: true, default: /quienes-somos/ }
       - { name: body, label: Texto, type: rich-text }

@@ -44,3 +44,14 @@ body.is-menu-visible #menu { transform: translateX(0); }
 
 /* Galería de fotos de la receta */
 .image.fit, .image.fit img { display: block; width: 100%; border-radius: 4px; }
+
+/* Páginas de receta y «Quiénes somos»: el texto va sobre blanco y se lee mejor;
+   los ingredientes del fondo siguen viéndose alrededor */
+.hoja { background: rgba(255, 255, 255, 0.97); border-radius: 8px; padding: 3em 3.5em; box-shadow: 0 2px 18px rgba(0, 0, 0, 0.06); margin-bottom: 2em; }
+.hoja, .hoja p, .hoja li, .hoja td { color: #3b3b3b; font-weight: 400; }
+.hoja h2 { color: #e0607f; }
+.hoja table td b { font-weight: 600; }
+.hoja .notas { background: #fdf0f3; border-left: 4px solid #f2849e; border-radius: 4px; padding: 1.25em 1.5em; margin-bottom: 2em; }
+.hoja .notas p { font-style: normal; margin-bottom: 0.75em; }
+.hoja .notas p:last-child { margin-bottom: 0; }
+@media screen and (max-width: 736px) { .hoja { padding: 1.75em 1.25em; } }
