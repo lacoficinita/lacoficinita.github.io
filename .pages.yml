@@ -43,11 +43,8 @@ content:
             - { value: conocidos, label: "De amigos y conocidos" }
             - { value: internet, label: "De internet" }
             - { value: instagram, label: "De Instagram" }
-      - name: fuente
-        label: Quién te la pasó o de qué web/cuenta es
-        type: string
       - name: fuente_url
-        label: Enlace a la receta original
+        label: Enlace a la receta original (web, Instagram, YouTube...; si es un vídeo se verá dentro de la receta)
         type: string
       - name: raciones
         label: Raciones
@@ -68,9 +65,6 @@ content:
         label: Pasos (uno por bloque, en orden)
         type: text
         list: true
-      - name: video
-        label: Vídeo (enlace de YouTube, Instagram o cualquier otro)
-        type: string
       - name: fotos
         label: Más fotos (del proceso, del resultado...)
         type: image

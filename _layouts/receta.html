@@ -10,7 +10,7 @@ layout: default
 	<table>
 		<tbody>
 			{% if page.categorias %}<tr><td><b>Categoría</b></td><td>{% for c in page.categorias %}<a href="{{ '/' | relative_url }}?categoria={{ c | uri_escape }}">{{ c }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}</td></tr>{% endif %}
-			{% if origen %}<tr><td><b>Origen</b></td><td>{{ origen.nombre }}{% if page.fuente %}: {% if page.fuente_url %}<a href="{{ page.fuente_url }}">{{ page.fuente }}</a>{% else %}{{ page.fuente }}{% endif %}{% endif %}</td></tr>{% endif %}
+			{% if origen or page.fuente_url %}<tr><td><b>Origen</b></td><td>{{ origen.nombre }}{% if page.fuente %}: {{ page.fuente }}{% endif %}{% if page.fuente_url %}{% if origen %} · {% endif %}<a href="{{ page.fuente_url }}">Ver receta original</a>{% endif %}</td></tr>{% endif %}
 			{% if page.raciones %}<tr><td><b>Raciones</b></td><td>{{ page.raciones }}</td></tr>{% endif %}
 			{% if page.tiempo %}<tr><td><b>Tiempo</b></td><td>{{ page.tiempo }}</td></tr>{% endif %}
 			{% if page.dificultad %}<tr><td><b>Dificultad</b></td><td>{{ page.dificultad }}</td></tr>{% endif %}
@@ -46,12 +46,13 @@ layout: default
 {% endif %}
 
 {% assign yt = page.youtube %}{% assign ig = page.instagram %}{% assign otro = nil %}
-{% if page.video %}
-	{% if page.video contains "youtube.com/watch" %}{% assign yt = page.video | split: "v=" | last | split: "&" | first %}
-	{% elsif page.video contains "youtu.be/" %}{% assign yt = page.video | split: "youtu.be/" | last | split: "?" | first %}
-	{% elsif page.video contains "youtube.com/shorts/" %}{% assign yt = page.video | split: "shorts/" | last | split: "?" | first %}
-	{% elsif page.video contains "instagram.com/" %}{% assign ig = page.video %}
-	{% else %}{% assign otro = page.video %}{% endif %}
+{% assign enlace = page.video | default: page.fuente_url %}
+{% if enlace %}
+	{% if enlace contains "youtube.com/watch" %}{% assign yt = enlace | split: "v=" | last | split: "&" | first %}
+	{% elsif enlace contains "youtu.be/" %}{% assign yt = enlace | split: "youtu.be/" | last | split: "?" | first %}
+	{% elsif enlace contains "youtube.com/shorts/" %}{% assign yt = enlace | split: "shorts/" | last | split: "?" | first %}
+	{% elsif enlace contains "instagram.com/p/" or enlace contains "instagram.com/reel" %}{% assign ig = enlace %}
+	{% elsif page.video %}{% assign otro = page.video %}{% endif %}
 {% endif %}
 {% if yt or ig or otro %}
 <h2>Vídeo</h2>

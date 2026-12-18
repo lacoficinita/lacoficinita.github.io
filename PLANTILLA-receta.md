@@ -6,8 +6,7 @@ resumen: Una frase corta.
 imagen: /images/nombre.jpg
 categorias: [Principales]        # Entrantes, Principales, Postres, Saludable
 origen: mama                     # mama, conocidos, internet o instagram
-fuente: Mi madre
-fuente_url:
+fuente_url:                      # enlace a la receta original (si es YouTube o Instagram, se ve el vídeo)
 raciones: 4
 tiempo: 45 min
 dificultad: Fácil                # Fácil, Media o Difícil
@@ -17,7 +16,6 @@ ingredientes:
 pasos:
   - Primer paso, con detalle.
   - Segundo paso.
-video:                           # enlace de YouTube, Instagram u otro
 fotos:
   - /images/paso1.jpg
 notas: Trucos y cambios respecto al original.
