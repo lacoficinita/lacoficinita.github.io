@@ -55,3 +55,6 @@ body.is-menu-visible #menu { transform: translateX(0); }
 .hoja .notas p { font-style: normal; margin-bottom: 0.75em; }
 .hoja .notas p:last-child { margin-bottom: 0; }
 @media screen and (max-width: 736px) { .hoja { padding: 1.75em 1.25em; } }
+
+/* Frase corta bajo el título de la receta */
+.hoja .resumen { font-size: 1.5em; line-height: 1.5; font-weight: 600; color: #e0607f; margin-top: -0.5em; }

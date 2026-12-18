@@ -4,7 +4,7 @@ layout: default
 {% assign origen = site.origenes | where: "id", page.origen | first %}
 <div class="hoja">
 <h1>{{ page.title }}</h1>
-{% if page.resumen %}<p>{{ page.resumen }}</p>{% endif %}
+{% if page.resumen %}<p class="resumen">{{ page.resumen }}</p>{% endif %}
 {% if page.imagen %}<span class="image main"><img src="{{ page.imagen | relative_url }}" alt="{{ page.title }}" /></span>{% endif %}
 
 <div class="table-wrapper">
