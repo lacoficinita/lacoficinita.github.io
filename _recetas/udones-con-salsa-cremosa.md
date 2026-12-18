@@ -26,6 +26,8 @@ pasos:
   - >-
     Triturar todos los elementos con un poco de agua (y opcionalmente aceite)
     para que ayude a batirlo. 
+  - Cocer los udones / noodles
+  - Integrar y servir con los elementos opcionales!
 fotos:
   - /images/Screenshot from 2026-12-18 16-57-28.png
 notas: >-
