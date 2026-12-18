@@ -17,7 +17,7 @@ ingredientes:
   - Caramelo líquido
 pasos:
   - >-
-    Primero, juntar los ingredientes en un gol y batir, procurando no introducir
+    Primero, juntar los ingredientes en un bol y batir, procurando no introducir
     aire en la mezcla
   - Poner el caramelo en la base del molde
   - Hornear a baño María 1 hora a 180º C
