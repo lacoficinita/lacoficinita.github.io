@@ -47,24 +47,27 @@ document.addEventListener("DOMContentLoaded", function () {
 		botones = document.querySelectorAll("#categorias a"),
 		fichas = document.querySelectorAll(".tiles article"),
 		aviso = document.getElementById("sin-resultados"),
-		categoria = new URLSearchParams(location.search).get("categoria") || "";
+		elegidas = (new URLSearchParams(location.search).get("categoria") || "").split(",").filter(Boolean);
 	function norm(s) { return (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
 	function filtrar() {
 		var palabras = norm(caja.value).split(/\s+/).filter(Boolean), visibles = 0;
 		fichas.forEach(function (f) {
 			var t = norm(f.dataset.texto),
-				ok = (!categoria || f.dataset.categoria.indexOf("|" + categoria + "|") > -1) && palabras.every(function (p) { return t.indexOf(p) > -1; });
+				ok = elegidas.every(function (c) { return f.dataset.categoria.indexOf("|" + c + "|") > -1; }) && palabras.every(function (p) { return t.indexOf(p) > -1; });
 			f.style.display = ok ? "" : "none";
 			if (ok) visibles++;
 		});
-		botones.forEach(function (b) { b.classList.toggle("primary", b.dataset.categoria === categoria); });
+		botones.forEach(function (b) { b.classList.toggle("primary", b.dataset.categoria ? elegidas.indexOf(b.dataset.categoria) > -1 : elegidas.length === 0); });
 		aviso.hidden = visibles > 0;
 	}
 	botones.forEach(function (b) {
 		b.addEventListener("click", function (e) {
 			e.preventDefault();
-			categoria = b.dataset.categoria;
-			history.replaceState(null, "", categoria ? "?categoria=" + encodeURIComponent(categoria) : location.pathname);
+			var c = b.dataset.categoria, i = elegidas.indexOf(c);
+			if (!c) elegidas = [];                 // «Todo» quita todos los filtros
+			else if (i > -1) elegidas.splice(i, 1); // segundo clic: quita esa categoría
+			else elegidas.push(c);                  // se suma a las ya marcadas
+			history.replaceState(null, "", elegidas.length ? "?categoria=" + encodeURIComponent(elegidas.join(",")) : location.pathname);
 			filtrar();
 		});
 	});
