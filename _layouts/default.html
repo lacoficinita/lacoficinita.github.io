@@ -42,8 +42,7 @@
 						<h2>Menú</h2>
 						<ul>
 							<li><a href="{{ '/' | relative_url }}">Todo</a></li>
-							{% for c in site.categorias %}<li><a href="{{ '/' | relative_url }}?categoria={{ c | uri_escape }}">{{ c }}</a></li>
-							{% endfor %}
+							<li><a href="{{ '/quienes-somos/' | relative_url }}">Quiénes somos</a></li>
 						</ul>
 					</nav>
 

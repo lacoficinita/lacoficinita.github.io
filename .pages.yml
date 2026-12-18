@@ -88,3 +88,13 @@ content:
       - name: fecha
         label: Fecha en que la añades
         type: date
+
+  - name: quienes-somos
+    label: Quiénes somos
+    type: file
+    path: quienes-somos.md
+    fields:
+      - { name: title, label: Título, type: string }
+      - { name: layout, type: string, hidden: true, default: default }
+      - { name: permalink, type: string, hidden: true, default: /quienes-somos/ }
+      - { name: body, label: Texto, type: rich-text }
