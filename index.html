@@ -17,7 +17,7 @@ layout: default
 		</form>
 		<ul class="actions" id="categorias">
 			<li><a href="#" class="button small primary" data-categoria="">Todo</a></li>
-			{% for c in site.categorias %}<li><a href="#" class="button small" data-categoria="{{ c }}">{{ c }}</a></li>
+			{% for c in site.categorias %}<li><a href="#" class="button small" data-categoria="{{ c }}"{% if site.categorias_combinables contains c %} data-combinable="1"{% endif %}>{{ c }}</a></li>
 			{% endfor %}
 		</ul>
 		<p id="sin-resultados" hidden>No hay ninguna receta con ese filtro.</p>
@@ -47,6 +47,7 @@ document.addEventListener("DOMContentLoaded", function () {
 		botones = document.querySelectorAll("#categorias a"),
 		fichas = document.querySelectorAll(".tiles article"),
 		aviso = document.getElementById("sin-resultados"),
+		combinables = Array.prototype.filter.call(botones, function (b) { return b.dataset.combinable; }).map(function (b) { return b.dataset.categoria; }),
 		elegidas = (new URLSearchParams(location.search).get("categoria") || "").split(",").filter(Boolean);
 	function norm(s) { return (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
 	function filtrar() {
@@ -64,9 +65,13 @@ document.addEventListener("DOMContentLoaded", function () {
 		b.addEventListener("click", function (e) {
 			e.preventDefault();
 			var c = b.dataset.categoria, i = elegidas.indexOf(c);
-			if (!c) elegidas = [];                 // «Todo» quita todos los filtros
+			if (!c) elegidas = [];                  // «Todo» quita todos los filtros
 			else if (i > -1) elegidas.splice(i, 1); // segundo clic: quita esa categoría
-			else elegidas.push(c);                  // se suma a las ya marcadas
+			else {
+				if (!b.dataset.combinable)           // Entrantes, Principales y Postres son excluyentes entre sí
+					elegidas = elegidas.filter(function (e) { return combinables.indexOf(e) > -1; });
+				elegidas.push(c);                    // Saludable se suma a la que haya
+			}
 			history.replaceState(null, "", elegidas.length ? "?categoria=" + encodeURIComponent(elegidas.join(",")) : location.pathname);
 			filtrar();
 		});

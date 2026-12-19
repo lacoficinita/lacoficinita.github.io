@@ -21,3 +21,5 @@ origenes:
 exclude: [.pages.yml, LICENSE-iconos-lucide.txt, PLANTILLA-receta.md, LICENSE-plantilla.txt, README.md, Gemfile, Gemfile.lock, assets/sass]
 # Categorías del filtro de la portada (en este orden). Una receta puede tener varias.
 categorias: [Entrantes, Principales, Postres, Saludable]
+# Estas se pueden combinar con las demás; el resto se excluyen entre sí al filtrar.
+categorias_combinables: [Saludable]
