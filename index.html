@@ -27,7 +27,7 @@ layout: default
 	<section class="tiles">
 		{% assign lista = site.recetas | sort: "fecha" | reverse %}
 		{% for r in lista %}{% assign ing = r.ingredientes | join: " " %}{% assign cats = r.categorias | join: "|" %}
-		<article class="style1" data-categoria="|{{ cats }}|" data-texto="{{ r.title }} {{ cats }} {{ r.fuente }} {{ r.resumen }} {{ ing }}">
+		<article class="style1" data-titulo="{{ r.title | escape }}" data-categoria="|{{ cats }}|" data-texto="{{ r.title }} {{ cats }} {{ r.fuente }} {{ r.resumen }} {{ ing }}">
 			<span class="image">
 				<img src="{{ r.imagen | default: '/images/sin-foto.svg' | relative_url }}" alt="" />
 			</span>
@@ -49,6 +49,14 @@ document.addEventListener("DOMContentLoaded", function () {
 		aviso = document.getElementById("sin-resultados"),
 		combinables = Array.prototype.filter.call(botones, function (b) { return b.dataset.combinable; }).map(function (b) { return b.dataset.categoria; }),
 		elegidas = (new URLSearchParams(location.search).get("categoria") || "").split(",").filter(Boolean);
+	// Orden: primero por tipo de plato (Entrantes, Principales, Postres, en el orden de _config.yml)
+	// y dentro de cada tipo, por orden alfabético del título.
+	var tipos = Array.prototype.filter.call(botones, function (b) { return b.dataset.categoria && !b.dataset.combinable; }).map(function (b) { return b.dataset.categoria; });
+	function tipo(f) { for (var i = 0; i < tipos.length; i++) if (f.dataset.categoria.indexOf("|" + tipos[i] + "|") > -1) return i; return tipos.length; }
+	var contenedor = document.querySelector(".tiles");
+	Array.prototype.slice.call(fichas).sort(function (a, b) {
+		return (tipo(a) - tipo(b)) || a.dataset.titulo.localeCompare(b.dataset.titulo, "es", { sensitivity: "base" });
+	}).forEach(function (f) { contenedor.appendChild(f); });
 	function norm(s) { return (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
 	function filtrar() {
 		var palabras = norm(caja.value).split(/\s+/).filter(Boolean), visibles = 0;
