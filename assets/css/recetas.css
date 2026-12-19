@@ -58,3 +58,6 @@ body.is-menu-visible #menu { transform: translateX(0); }
 
 /* Frase corta bajo el título de la receta */
 .hoja .resumen { font-size: 1.5em; line-height: 1.5; font-weight: 600; color: #e0607f; margin-top: -0.5em; }
+
+/* Imágenes puestas dentro del texto (p. ej. en «Quiénes somos»): centradas y sin salirse de la pantalla */
+.hoja p > img, .hoja > img { display: block; max-width: 100%; height: auto; margin: 0 auto; border-radius: 6px; }
