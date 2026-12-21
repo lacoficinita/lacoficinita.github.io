@@ -30,6 +30,7 @@ pasos:
   - Integrar y servir con los elementos opcionales!
 fotos:
   - /images/Screenshot from 2026-12-18 16-57-28.png
+  - /images/Screenshot from 2026-12-21 14-45-00.png
 notas: >-
   Para que el huevo quede con la yema cremosa por dentro, lo que yo hago es
   cocerlo 7-8 minutos y meterlo rápidamente en agua fría con hielo. Pasados 5-10
